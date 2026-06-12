@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>❤️ Fernanda ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+    overflow-x:hidden;
+    position:relative;
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-2;
+}
+
+.overlay{
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at top,#ff4d6d33,transparent 50%);
+    z-index:-1;
+}
+
+header{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:30px;
+}
+
+.hero{
+    max-width:900px;
+}
+
+.hero h1{
+    font-size:4rem;
+    margin-bottom:20px;
+    text-shadow:0 0 20px #ff4d6d;
+}
+
+.hero h2{
+    font-size:1.7rem;
+    font-weight:400;
+    margin-bottom:25px;
+}
+
+.hero p{
+    font-size:1.2rem;
+    line-height:1.8;
+}
+
+.heart{
+    font-size:5rem;
+    animation:pulse 1.5s infinite;
+    margin-bottom:20px;
+}
+
+@keyframes pulse{
+    0%,100%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.15);
+    }
+}
+
+section{
+    padding:80px 20px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.card{
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:30px;
+    padding:40px;
+    box-shadow:0 10px 40px rgba(0,0,0,.35);
+    position:relative;
+    overflow:hidden;
+}
+
+.card::before{
+    content:'';
+    position:absolute;
+    width:200%;
+    height:200%;
+    top:-50%;
+    left:-50%;
+    background:
+    linear-gradient(
+        45deg,
+        transparent,
+        rgba(255,255,255,.08),
+        transparent
+    );
+    animation:shine 8s linear infinite;
+}
+
+@keyframes shine{
+    from{
+        transform:translateX(-100%) rotate(45deg);
+    }
+    to{
+        transform:translateX(100%) rotate(45deg);
+    }
+}
+
+.contador{
+    text-align:center;
+}
+
+.contador h2{
+    font-size:2.5rem;
+    margin-bottom:20px;
+}
+
+#tempo{
+    font-size:2rem;
+    color:#ff8fab;
+    font-weight:bold;
+    margin-top:20px;
+}
+
+.galeria h2{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:2.5rem;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.grid img{
+    width:100%;
+    height:500px;
+    object-fit:cover;
+    border-radius:25px;
+    border:3px solid rgba(255,255,255,.2);
+    transition:.4s;
+}
+
+.grid img:hover{
+    transform:scale(1.04);
+}
+
+.carta{
+    text-align:center;
+}
+
+.carta h2{
+    margin-bottom:30px;
+    font-size:2.5rem;
+}
+
+.carta p{
+    line-height:2;
+    font-size:1.1rem;
+}
+
+footer{
+    text-align:center;
+    padding:60px 20px;
+}
+
+footer h2{
+    font-size:2rem;
+}
+
+.assinatura{
+    margin-top:20px;
+    color:#ff8fab;
+}
+
+.botao{
+    display:inline-block;
+    margin-top:30px;
+    padding:15px 30px;
+    border-radius:30px;
+    background:#ff4d6d;
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.botao:hover{
+    transform:translateY(-3px);
+}
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:2.8rem;
+}
+
+.hero h2{
+    font-size:1.2rem;
+}
+
+#tempo{
+    font-size:1.4rem;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+<div class="overlay"></div>
+
+<header>
+
+<div class="hero">
+
+<div class="heart">❤️</div>
+
+<h1>Feliz Dia dos Namorados</h1>
+
+<h2>
+Para Fernanda Alves Fernandes da Silva
+</h2>
+
+<p>
+Desde 22 de dezembro de 2022 você transformou meus dias,
+me trouxe felicidade, companheirismo e inúmeros momentos
+que guardarei para sempre no coração.
+</p>
+
+<a href="#contador" class="botao">
+Ver Nossa História ❤️
+</a>
+
+</div>
+
+</header>
+
+<section id="contador">
+
+<div class="container">
+
+<div class="card contador">
+
+<h2>⏳ Nosso Tempo Juntos</h2>
+
+<p>
+Cada segundo ao seu lado é um presente.
+</p>
+
+<div id="tempo"></div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="galeria">
+
+<div class="container">
+
+<h2>📸 Nossos Momentos</h2>
+
+<div class="grid">
+
+<img src="foto 1.jfif">
+<img src="foto 2.jfif">
+<img src="foto 3.jfif">
+<img src="foto 4.jfif">
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<div class="card carta">
+
+<h2>💌 Carta Para Você</h2>
+
+<p>
+
+Fernanda,
+
+<br><br>
+
+Hoje eu quero agradecer por cada momento que passamos juntos.
+
+Obrigado pelos sorrisos, pelos abraços, pelas conversas, pelos sonhos compartilhados e por todas as memórias que construímos desde o dia 22 de dezembro de 2022.
+
+<br><br>
+
+Você faz meus dias mais felizes, me dá forças quando preciso e torna a vida muito mais bonita simplesmente por existir.
+
+<br><br>
+
+Quando olho para nossas fotos vejo muito mais que imagens.
+Vejo lembranças, histórias e sentimentos que carregarei comigo para sempre.
+
+<br><br>
+
+Não importa quanto tempo passe, quero continuar construindo novos momentos ao seu lado, celebrando conquistas, superando desafios e criando uma história cada vez mais bonita.
+
+<br><br>
+
+Você é uma das pessoas mais especiais da minha vida e sempre terá um lugar único no meu coração.
+
+<br><br>
+
+Eu te amo. ❤️
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<h2>❤️ Eu e Você ❤️</h2>
+
+<p>
+22/12/2022 • Para Sempre
+</p>
+
+<p class="assinatura">
+Feito com amor por Kauan ❤️
+</p>
+
+</footer>
+
+<script>
+
+/* CONTADOR */
+
+const dataNamoro = new Date("2022-12-22T00:00:00");
+
+function atualizarTempo(){
+
+const agora = new Date();
+
+const diferenca = agora - dataNamoro;
+
+const dias = Math.floor(diferenca/(1000*60*60*24));
+
+const horas = Math.floor(
+(diferenca%(1000*60*60*24))
+/
+(1000*60*60)
+);
+
+const minutos = Math.floor(
+(diferenca%(1000*60*60))
+/
+(1000*60)
+);
+
+const segundos = Math.floor(
+(diferenca%(1000*60))
+/
+1000
+);
+
+document.getElementById("tempo").innerHTML=
+`
+${dias} dias ❤️<br>
+${horas} horas • ${minutos} minutos • ${segundos} segundos
+`;
+
+}
+
+setInterval(atualizarTempo,1000);
+atualizarTempo();
+
+
+/* FUNDO ANIMADO */
+
+const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d");
+
+function resize(){
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+}
+
+resize();
+
+window.addEventListener("resize",resize);
+
+const estrelas = [];
+
+for(let i=0;i<150;i++){
+
+estrelas.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+size:Math.random()*2+1,
+speed:Math.random()*0.5+0.2
+});
+
+}
+
+function drawHeart(x,y,size){
+
+ctx.save();
+ctx.translate(x,y);
+
+ctx.beginPath();
+
+ctx.moveTo(0,0);
+
+ctx.bezierCurveTo(
+size/2,-size/2,
+size,size/3,
+0,size
+);
+
+ctx.bezierCurveTo(
+-size,size/3,
+-size/2,-size/2,
+0,0
+);
+
+ctx.fillStyle="rgba(255,77,109,0.5)";
+ctx.fill();
+
+ctx.restore();
+
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+estrelas.forEach(e=>{
+
+ctx.fillStyle="white";
+
+ctx.beginPath();
+ctx.arc(e.x,e.y,e.size,0,Math.PI*2);
+ctx.fill();
+
+e.y+=e.speed;
+
+if(e.y>canvas.height){
+
+e.y=0;
+e.x=Math.random()*canvas.width;
+
+}
+
+});
+
+for(let i=0;i<12;i++){
+
+drawHeart(
+(Date.now()/40+i*200)%canvas.width,
+(i*120)%canvas.height,
+12
+);
+
+}
+
+requestAnimationFrame(animate);
+
+}
+
+animate();
+
+</script>
+
+</body>
+</html>
